@@ -1,5 +1,6 @@
 // app/page.tsx
 
+import AnalysisCard from "@/components/AnalysisCard";
 import ResonanceChart from "@/components/ResonanceChart";
 
 export default function Home() {
@@ -17,9 +18,11 @@ export default function Home() {
           </p>
         </div>
 
-        {/* Radar Chart */}
-        <div className="mx-auto max-w-xl">
+        {/* Dashboard */}
+        <div className="mx-auto max-w-2xl">
           <ResonanceChart />
+
+          <AnalysisCard />
         </div>
       </div>
     </main>
