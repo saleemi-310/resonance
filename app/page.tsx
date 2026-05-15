@@ -31,6 +31,8 @@ export default async function Home() {
     "No verified behavioral signals yet. Connect a data source to begin analysis.";
 
   if (session?.user?.username) {
+       // DEV ONLY: Artificial 1-second delay to test the loading screen
+    await new Promise((resolve) => setTimeout(resolve, 1000));
     const githubSignals = await extractGithubSignals(
       session.user.username
     );
