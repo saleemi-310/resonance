@@ -25,8 +25,8 @@ export async function extractGithubSignals(
           Accept: "application/vnd.github+json",
         },
 
-        // Prevent stale caching weirdness during demo
-        cache: "no-store",
+        // Cache for 1 hour to prevent GitHub rate limit bans during demos
+        next: { revalidate: 3600 },
       }
     );
 

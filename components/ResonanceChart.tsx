@@ -12,18 +12,17 @@ import {
   Tooltip,
 } from "recharts";
 
-import { mockChartData } from "@/lib/mock-resonance-data";
+import { ChartDataPoint } from "@/types/resonance";
 
-export default function ResonanceChart() {
+interface ResonanceChartProps {
+  data: ChartDataPoint[];
+}
+
+export default function ResonanceChart({ data }: ResonanceChartProps) {
   return (
-    <div className="w-full h-[400px] overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
+    <div className="h-[400px] w-full overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
       <ResponsiveContainer width="100%" height="100%">
-        <RadarChart
-          cx="50%"
-          cy="50%"
-          outerRadius="70%"
-          data={mockChartData}
-        >
+        <RadarChart cx="50%" cy="50%" outerRadius="70%" data={data}>
           <PolarGrid stroke="#3f3f46" />
 
           <PolarAngleAxis
@@ -44,12 +43,8 @@ export default function ResonanceChart() {
               borderColor: "#27272a",
               color: "#f4f4f5",
             }}
-            itemStyle={{
-              color: "#10b981",
-            }}
-            labelStyle={{
-              color: "#f4f4f5",
-            }}
+            itemStyle={{ color: "#10b981" }}
+            labelStyle={{ color: "#f4f4f5" }}
           />
 
           <Radar
