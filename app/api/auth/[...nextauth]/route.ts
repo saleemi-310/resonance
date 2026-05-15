@@ -10,6 +10,26 @@ export const authOptions: NextAuthOptions = {
       clientSecret: process.env.GITHUB_SECRET as string,
     }),
   ],
+
+  secret: process.env.NEXTAUTH_SECRET,
+
+  callbacks: {
+    async jwt({ token, profile }) {
+      if (profile && "login" in profile) {
+        token.username = profile.login as string;
+      }
+
+      return token;
+    },
+
+    async session({ session, token }) {
+      if (session.user) {
+        session.user.username = token.username;
+      }
+
+      return session;
+    },
+  },
 };
 
 const handler = NextAuth(authOptions);
