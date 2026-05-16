@@ -34,11 +34,11 @@ export async function extractSpotifySignals(
 
     if (!tracks || tracks.length === 0) {
       return {
-        mainstream: 50,
-        creativity: 50,
-        chaos: 50,
-        discipline: 50,
-        energy: 50,
+        mainstream: 25,
+        creativity: 25,
+        chaos: 25,
+        discipline: 25,
+        energy: 25,
         topArtists: ["Silence"],
         isEmpty: true,
       };
