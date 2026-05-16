@@ -50,7 +50,7 @@ export async function extractSpotifySignals(
     const topArtistNames: string[] = [];
 
     tracks.forEach((track: any) => {
-      totalPopularity += track.popularity;
+      totalPopularity += track.popularity || 0;
       if (track.explicit) explicitCount++;
 
       (track.artists ?? []).forEach((artist: any) => {
@@ -81,9 +81,9 @@ export async function extractSpotifySignals(
     const disciplineScore = Math.max(100 - chaosScore, 10);
 
     return {
-      mainstream: mainstreamScore ?? 10,
-      creativity: creativityScore ?? 10,
-      chaos: chaosScore ?? 10,
+      mainstream: mainstreamScore || 10,
+      creativity: creativityScore || 10,
+      chaos: chaosScore || 10,
       discipline: disciplineScore,
       energy: Math.min(100, creativityScore + (100 - chaosScore)),
       topArtists: topArtistNames,
