@@ -31,97 +31,48 @@ export default async function Home() {
   ];
 
   let personaTitle = "Awaiting Signal";
-
-  let vibeSummary =
-    "Extracting behavioral patterns...";
-
-  let roast =
-    "Your digital footprint is quiet. Either you're early-stage or intentionally invisible.";
-
-  let careerAudit =
-    "No verified behavioral signals yet. Connect a data source to begin analysis.";
-
+  let vibeSummary = "Extracting behavioral patterns...";
+  let roast = "Your digital footprint is quiet. Either you're early-stage or intentionally invisible.";
+  let careerAudit = "No verified behavioral signals yet. Connect a data source to begin analysis.";
   let traits: string[] = [];
 
   // =========================
   // GITHUB PIPELINE
   // =========================
-
-  if (
-    session?.user?.provider === "github" &&
-    session?.user?.githubUsername
-  ) {
-    const githubSignals = await extractGithubSignals(
-      session.user.githubUsername
-    );
+  if (session?.user?.provider === "github" && session?.user?.githubUsername) {
+    const githubSignals = await extractGithubSignals(session.user.githubUsername);
 
     if (githubSignals) {
       const metrics: ResonanceMetrics = {
         discipline: githubSignals.discipline,
         chaos: githubSignals.chaos,
         energy: githubSignals.energy,
-
-        // Creativity heuristic
         creativity: Math.round(
-          Math.min(
-            githubSignals.topLanguages.length * 12 +
-              githubSignals.chaos * 0.3,
-            100
-          )
+          Math.min(githubSignals.topLanguages.length * 12 + githubSignals.chaos * 0.3, 100)
         ),
-
         mainstream: 50,
       };
 
       chartData = [
-        {
-          subject: "Discipline",
-          value: metrics.discipline,
-          fullMark: 100,
-        },
-        {
-          subject: "Chaos",
-          value: metrics.chaos,
-          fullMark: 100,
-        },
-        {
-          subject: "Energy",
-          value: metrics.energy,
-          fullMark: 100,
-        },
-        {
-          subject: "Creativity",
-          value: metrics.creativity,
-          fullMark: 100,
-        },
-        {
-          subject: "Mainstream",
-          value: metrics.mainstream,
-          fullMark: 100,
-        },
+        { subject: "Discipline", value: metrics.discipline, fullMark: 100 },
+        { subject: "Chaos", value: metrics.chaos, fullMark: 100 },
+        { subject: "Energy", value: metrics.energy, fullMark: 100 },
+        { subject: "Creativity", value: metrics.creativity, fullMark: 100 },
+        { subject: "Mainstream", value: metrics.mainstream, fullMark: 100 },
       ];
 
       if (githubSignals.isEmpty) {
         personaTitle = "The Digital Ghost";
-
-        vibeSummary =
-          "No repositories detected. Silent observer profile.";
-
-        roast =
-          "You connected GitHub with zero public repositories. That’s either stealth mode or observational-only usage.";
-
-        careerAudit =
-          "No measurable coding activity found. Signal strength too low for behavioral classification.";
-
+        vibeSummary = "No repositories detected. Silent observer profile.";
+        roast = "You connected GitHub with zero public repositories. That’s either stealth mode or observational-only usage.";
+        careerAudit = "No measurable coding activity found. Signal strength too low for behavioral classification.";
         traits = ["Ghost Profile"];
       } else {
         traits = deriveTraits(metrics);
 
-        const languageSummary =
-          githubSignals.topLanguages.length > 0
+        const languageSummary = githubSignals.topLanguages.length > 0
             ? githubSignals.topLanguages.join(", ")
             : "No dominant languages detected";
-
         vibeSummary = `Primary languages: ${languageSummary}`;
 
         const aiProfile = await generateInsights({
@@ -141,14 +92,8 @@ export default async function Home() {
   // =========================
   // SPOTIFY PIPELINE
   // =========================
-
-  else if (
-    session?.user?.provider === "spotify" &&
-    session?.accessToken
-  ) {
-    const spotifySignals = await extractSpotifySignals(
-      session.accessToken
-    );
+  else if (session?.user?.provider === "spotify" && session?.accessToken) {
+    const spotifySignals = await extractSpotifySignals(session.accessToken);
 
     if (spotifySignals) {
       const metrics: ResonanceMetrics = {
@@ -160,54 +105,25 @@ export default async function Home() {
       };
 
       chartData = [
-        {
-          subject: "Discipline",
-          value: metrics.discipline,
-          fullMark: 100,
-        },
-        {
-          subject: "Chaos",
-          value: metrics.chaos,
-          fullMark: 100,
-        },
-        {
-          subject: "Energy",
-          value: metrics.energy,
-          fullMark: 100,
-        },
-        {
-          subject: "Creativity",
-          value: metrics.creativity,
-          fullMark: 100,
-        },
-        {
-          subject: "Mainstream",
-          value: metrics.mainstream,
-          fullMark: 100,
-        },
+        { subject: "Discipline", value: metrics.discipline, fullMark: 100 },
+        { subject: "Chaos", value: metrics.chaos, fullMark: 100 },
+        { subject: "Energy", value: metrics.energy, fullMark: 100 },
+        { subject: "Creativity", value: metrics.creativity, fullMark: 100 },
+        { subject: "Mainstream", value: metrics.mainstream, fullMark: 100 },
       ];
 
       if (spotifySignals.isEmpty) {
         personaTitle = "The Silent Listener";
-
-        vibeSummary =
-          "No recent listening history detected.";
-
-        roast =
-          "You connected Spotify but have no measurable listening pattern. That’s either silence or reset behavior.";
-
-        careerAudit =
-          "Insufficient audio data for behavioral modeling.";
-
+        vibeSummary = "No recent listening history detected.";
+        roast = "You connected Spotify but have no measurable listening pattern. That’s either silence or reset behavior.";
+        careerAudit = "Insufficient audio data for behavioral modeling.";
         traits = ["Signal Deficient"];
       } else {
         traits = deriveTraits(metrics);
 
-        const artistSummary =
-          spotifySignals.topArtists.length > 0
+        const artistSummary = spotifySignals.topArtists.length > 0
             ? spotifySignals.topArtists.join(", ")
             : "Unknown taste cluster";
-
         vibeSummary = `Top Artists: ${artistSummary}`;
 
         const aiProfile = await generateInsights({
@@ -224,6 +140,9 @@ export default async function Home() {
     }
   }
 
+  // UX RESTORED: Safely grab their actual display name, fallback to username, or "User"
+  const displayName = session?.user?.name || session?.user?.githubUsername || "User";
+
   return (
     <main className="min-h-screen bg-black p-8 font-sans text-zinc-100 selection:bg-emerald-500/30">
       <div className="mx-auto mt-12 max-w-4xl space-y-12">
@@ -231,7 +150,6 @@ export default async function Home() {
           <h1 className="text-4xl font-bold tracking-tight text-white">
             RESONANCE
           </h1>
-
           <p className="text-zinc-400">
             Cross-platform behavioral signal synthesis.
           </p>
@@ -240,9 +158,9 @@ export default async function Home() {
         {session ? (
           <div className="mx-auto max-w-2xl space-y-6">
             <div className="flex items-center justify-between border-b border-zinc-800/50 pb-4">
+              {/* UX RESTORED: Provider | @DisplayName */}
               <div className="text-xs font-semibold uppercase tracking-widest text-emerald-500/80">
-                Active Source:{" "}
-                {session.user.provider ?? "unknown"}
+                Active Source: {session.user.provider ?? "unknown"} <span className="text-zinc-600 px-1">|</span> <span className="text-emerald-400">@{displayName}</span>
               </div>
 
               <LogoutButton />

@@ -143,16 +143,19 @@ Return ONLY valid JSON matching this schema:
       ),
     };
 
+    // THE FIX: Relaxed the length limits so Gemini has room to breathe, 
+    // but still protects against massive hallucinations.
     const isValid =
       aiData.archetype.trim().length > 0 &&
-      aiData.archetype.length < 80 &&
+      aiData.archetype.length < 100 &&
       aiData.roast.trim().length > 0 &&
-      aiData.roast.length < 220 &&
+      aiData.roast.length < 400 &&
       aiData.careerAudit.trim().length > 0 &&
-      aiData.careerAudit.length < 220;
+      aiData.careerAudit.length < 400;
 
     if (!isValid) {
-      console.error("Gemini JSON failed strict validation");
+      // THE FIX: Explicitly log the responseText so we can debug future issues
+      console.error("Gemini JSON failed strict validation. Raw output was:", responseText);
       return FALLBACK_INSIGHTS;
     }
 
